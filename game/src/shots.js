@@ -79,6 +79,35 @@ function buildDemoTower(game, dx) {
   beam(620, 300, 640, 200, 'beamWood'); beam(660, 300, 640, 200, 'beamWood');
   b.spent.steel = steel; b.spent.rivets = rivets; b.spent.steam = 0;
 }
+function buildDemoCantilever(game) {
+  // A cantilever reaching past the pier edge, crate at the tip, ballast
+  // counterweight on the tail — the third distinct structure type.
+  const b = game.builder;
+  const w = b.world;
+  const nodes = {};
+  function node(x, y, inv) {
+    const key = x + ',' + y;
+    if (!nodes[key]) nodes[key] = addPoint(w, x, y, inv === undefined ? 1 : inv, 'node');
+    return nodes[key];
+  }
+  function beam(x1, y1, x2, y2, partId) {
+    addBeam(w, node(x1, y1), node(x2, y2), partById(partId));
+    b.built++;
+  }
+  node(300, 520, 0); node(380, 520, 0); // pier top, pinned
+  // Long reach: the deck runs past the right edge of the draft cards so
+  // the tip and its crate stay visible beside the modal.
+  beam(380, 520, 560, 500, 'beamSteel');
+  beam(560, 500, 740, 480, 'beamSteel');
+  beam(740, 480, 920, 465, 'beamSteel');
+  beam(920, 465, 1100, 450, 'beamSteel');
+  beam(300, 520, 560, 500, 'beamSteel'); // support diagonal
+  beam(300, 520, 740, 480, 'beamSteel'); // second diagonal
+  beam(380, 520, 260, 500, 'beamSteel'); // counterweight tail
+  addPoint(w, 260, 500, 1, 'weight'); // ballast on the tail
+  addCrate(w, 1080, 425, 8); // the load, resting on the tip
+  b.spent.steel = 70; b.spent.rivets = 7; b.spent.steam = 0;
+}
 function applyShot(game, shot, seed) {
   const rng = makeRng(seed);
   game.rng = rng;
@@ -98,15 +127,23 @@ function applyShot(game, shot, seed) {
   if (shot === 'title') {
     game.state = 'title';
     buildDemoTower(game, 330); // right of the centred How-To panel
+    game.contract = contractById(2); // top bar matches the tower backdrop
     game.titleDemo = true;
     game.shotAt = 40;
     return;
   }
   if (shot === 'draft') {
+    // Draft after passing stage 3: the backdrop is the cantilever just
+    // built, not the stage-1 bridge again.
     game.state = 'build';
-    buildDemoBridge(game);
+    buildDemoCantilever(game);
+    game.contract = contractById(3);
+    // The builder starts life with stage 1's ledger; this is a stage-3
+    // scene, so give it stage 3's budget before the draft opens.
+    game.builder.ledger = { steel: 140, rivets: 14, steam: 0 };
+    game.run.stage = 3;
     game.run.score = 1240;
-    game.run.passed = 1;
+    game.run.passed = 3;
     game.draftCards = dealDraftCards(rng, []);
     game.state = 'draft';
     game.shotAt = 10;

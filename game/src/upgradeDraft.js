@@ -9,7 +9,7 @@ const UPGRADES = [
   { id: 'fuel', name: 'ROCKET FUEL', icon: '▲', desc: 'Rocket thrust +35%.', apply: () => { UPGRADE_STATE.rocketThrust *= 1.35; } },
   { id: 'oak', name: 'OAK TIMBER', icon: '≡', desc: 'Wood beams +40% break strain.', apply: () => { UPGRADE_STATE.woodStrength *= 1.4; } },
   { id: 'cord', name: 'SHOCK CORDS', icon: '∿', desc: 'Cables +50% break strain.', apply: () => { UPGRADE_STATE.cableStrength *= 1.5; } },
-  { id: 'ballast', name: 'HEAVY BALLAST', icon: '■', desc: 'Crates +20% mass — harder to hold, worth more.', apply: () => { UPGRADE_STATE.crateMass *= 1.2; } },
+  { id: 'ballast', name: 'HEAVY BALLAST', icon: '■', desc: 'Crates +20% mass — hold bonus ×1.2.', apply: () => { UPGRADE_STATE.crateMass *= 1.2; } },
   { id: 'axles', name: 'GREASED AXLES', icon: '◎', desc: 'Wheels roll freer: less ground drag.', apply: () => { UPGRADE_STATE.wheelGrip *= 0.5; } },
   { id: 'budget', name: 'CRANE BUDGET', icon: '$', desc: '+40 steel every stage from now on.', apply: () => { UPGRADE_STATE.steelBonus += 40; } },
   { id: 'gyro', name: 'GYRO STABILISER', icon: '◔', desc: 'Quake shake −40%. Towers stand through the drill.', apply: () => { UPGRADE_STATE.quakeDamp *= 0.6; } },

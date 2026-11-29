@@ -199,9 +199,8 @@ function drawDraft(ctx, cards, run) {
     const lines = wrapText(card.desc, 26);
     let y = 360;
     for (const ln of lines) { ctx.fillText(ln, x + 12, y); y += 18; }
-    ctx.fillStyle = '#5A6478';
-    ctx.font = '11px monospace';
-    ctx.fillText('Wired into the physics.', x + 12, 460);
+    // The desc itself states the constant (e.g. "+25% break strain") —
+    // no extra claim about wiring is printed on the card.
   }
   ctx.fillStyle = '#F6F2E9';
   ctx.font = 'bold 16px monospace';

@@ -156,6 +156,12 @@ function updateTest() {
     game.lastSnapFrame = game.frame;
     applySnapEvents(game.builder.particles, events, game.rng, audio);
   }
+  // Giant event banner once the collapse is under way — the focal moment
+  // the cover screenshot is built around.
+  const snapped = game.builder.world.beams.filter((b) => b.broken).length;
+  if (snapped >= 3 && (!game.banner || game.banner.text !== snapped + ' SNAPPED!')) {
+    game.banner = { text: snapped + ' SNAPPED!', sub: 'THE MIDDLE GIVES WAY', color: '#E5484D', until: game.frame + 150 };
+  }
   updateParticles(game.builder.particles);
   // Strain creak warning before anything snaps.
   const strain = worldMaxStrain(game.builder.world);
