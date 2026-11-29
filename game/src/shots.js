@@ -128,6 +128,7 @@ function applyShot(game, shot, seed) {
     game.state = 'title';
     buildDemoTower(game, 330); // right of the centred How-To panel
     game.contract = contractById(2); // top bar matches the tower backdrop
+    game.run.stage = 2; // stage counter must agree with the contract
     game.titleDemo = true;
     game.shotAt = 40;
     return;
