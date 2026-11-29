@@ -151,8 +151,7 @@ function updateTest() {
   const run = game.run;
   run.testTime++;
   updateHazards(game.builder, game.contract, run, game.rng, audio);
-  const slow = UPGRADE_STATE.slowMo < 1 && (game.frame - game.lastSnapFrame) < 90;
-  const events = stepPhysics(game.builder.world, game.contract.piers, slow ? 0.5 : 1);
+  const events = stepPhysics(game.builder.world, game.contract.piers, 1);
   if (events.length > 0) {
     game.lastSnapFrame = game.frame;
     applySnapEvents(game.builder.particles, events, game.rng, audio);

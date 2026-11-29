@@ -41,6 +41,44 @@ function buildDemoBridge(game) {
   beam(640, 460, 640, 520, 'beamWood');
   b.spent.steel = 96; b.spent.rivets = 9; b.spent.steam = 0;
 }
+function buildDemoTower(game, dx) {
+  // A tall cross-braced tower, wide base to narrow crown — the second
+  // structure type, so the screenshots prove depth beyond the bridge.
+  // Steel low, timber high; it stands on its own in the attract loop.
+  // dx shifts it sideways so it stays visible beside the centred panels.
+  dx = dx || 0;
+  const b = game.builder;
+  const w = b.world;
+  const nodes = {};
+  function node(x, y, inv) {
+    const key = (x + dx) + ',' + y;
+    if (!nodes[key]) nodes[key] = addPoint(w, x + dx, y, inv === undefined ? 1 : inv, 'node');
+    return nodes[key];
+  }
+  let steel = 0, rivets = 0;
+  function beam(x1, y1, x2, y2, partId) {
+    const p = partById(partId);
+    addBeam(w, node(x1, y1), node(x2, y2), p);
+    b.built++;
+    steel += p.steel; rivets += p.rivets;
+  }
+  node(560, 600, 0); node(720, 600, 0); // pinned feet
+  // Storey 0 — steel.
+  beam(560, 600, 580, 500, 'beamSteel'); beam(720, 600, 700, 500, 'beamSteel');
+  beam(580, 500, 700, 500, 'beamSteel');
+  beam(560, 600, 700, 500, 'beamSteel'); beam(720, 600, 580, 500, 'beamSteel');
+  // Storey 1 — steel.
+  beam(580, 500, 600, 400, 'beamSteel'); beam(700, 500, 680, 400, 'beamSteel');
+  beam(600, 400, 680, 400, 'beamSteel');
+  beam(580, 500, 680, 400, 'beamSteel'); beam(700, 500, 600, 400, 'beamSteel');
+  // Storey 2 — timber.
+  beam(600, 400, 620, 300, 'beamWood'); beam(680, 400, 660, 300, 'beamWood');
+  beam(620, 300, 660, 300, 'beamWood');
+  beam(600, 400, 660, 300, 'beamWood'); beam(680, 400, 620, 300, 'beamWood');
+  // Crown.
+  beam(620, 300, 640, 200, 'beamWood'); beam(660, 300, 640, 200, 'beamWood');
+  b.spent.steel = steel; b.spent.rivets = rivets; b.spent.steam = 0;
+}
 function applyShot(game, shot, seed) {
   const rng = makeRng(seed);
   game.rng = rng;
@@ -59,7 +97,7 @@ function applyShot(game, shot, seed) {
   }
   if (shot === 'title') {
     game.state = 'title';
-    buildDemoBridge(game);
+    buildDemoTower(game, 330); // right of the centred How-To panel
     game.titleDemo = true;
     game.shotAt = 40;
     return;
@@ -76,14 +114,21 @@ function applyShot(game, shot, seed) {
   }
   if (shot === 'summary') {
     game.state = 'build';
-    buildDemoBridge(game);
+    buildDemoTower(game, -320); // left of the centred summary modal
     game.run.stage = 7;
     game.contract = contractById(7);
-    game.run.score = 4860;
+    // The builder starts life with stage 1's ledger; the summary is a
+    // stage-7 scene, so give it stage 7's budget before scoring.
+    game.builder.ledger = { steel: 260, rivets: 30, steam: 20 };
     game.run.passed = 7;
-    game.run.rank = 'S';
     game.run.upgradesTaken = ['alloy', 'boiler', 'silk', 'fuel'];
-    game.breakdown = { base: 1450, holdBonus: 300, effBonus: 690, partsBonus: 176, total: 2616 };
+    // The breakdown is computed LIVE from the tower's real ledger, so the
+    // numbers on screen reconcile with the ledger visible behind the modal.
+    // Stage 1-6 totals are the earlier stages of this simulated run.
+    game.run.stageScores = [420, 610, 580, 720, 690, 540];
+    game.breakdown = scoreStage(game.contract, game.builder, game.run, game.contract.holdSeconds);
+    game.run.score = game.run.stageScores.reduce((a, s) => a + s, 0) + game.breakdown.total;
+    game.run.rank = rankForScore(game.run.score);
     game.state = 'summary';
     game.shotAt = 10;
     return;

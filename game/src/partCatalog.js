@@ -13,7 +13,7 @@ const UPGRADE_STATE = {
   wheelGrip: 1.0,
   crateMass: 1.0,
   freeJoints: false,
-  slowMo: 1.0,          // collapse slow-motion factor (1 = off)
+  quakeDamp: 1.0,       // quake shake multiplier (1 = full shake)
   steelBonus: 0,        // extra steel granted per stage
 };
 

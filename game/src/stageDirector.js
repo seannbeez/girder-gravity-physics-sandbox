@@ -39,7 +39,7 @@ function setupStageTest(builder, contract, run, rng) {
 function updateHazards(builder, contract, run, rng, audio) {
   const world = builder.world;
   if (contract.hazard === 'quake' && run.testRunning && run.testTime > 120 && world.shake <= 0) {
-    world.shake = 1;
+    world.shake = UPGRADE_STATE.quakeDamp;
     if (audio) audio.rumble();
   }
   if (contract.hazard === 'boss' && run.testRunning) {
@@ -51,7 +51,7 @@ function updateHazards(builder, contract, run, rng, audio) {
     }
     if (t > 420 && run.bossPhase === 1) {
       run.bossPhase = 2;
-      world.shake = 1;
+      world.shake = UPGRADE_STATE.quakeDamp;
       if (audio) audio.rumble();
     }
     if (t > 780 && run.bossPhase === 2) {

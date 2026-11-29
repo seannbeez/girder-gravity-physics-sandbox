@@ -241,5 +241,5 @@ function drawSummary(ctx, run, breakdown) {
   ctx.font = '13px monospace';
   ctx.fillStyle = '#5A6478';
   ctx.fillText('Contracts passed ' + run.passed + ' / 7 · Upgrades ' + run.upgradesTaken.length, 380, y); y += 20;
-  ctx.fillText('Press ENTER for the next contract', 380, y);
+  ctx.fillText(run.passed >= 7 ? 'Press ENTER to start a new run' : 'Press ENTER for the next contract', 380, y);
 }

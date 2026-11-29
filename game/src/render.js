@@ -13,13 +13,32 @@ function drawSky(ctx, w, h) {
   ctx.lineWidth = 1;
   for (let x = 0; x <= w; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
   for (let y = 0; y <= h; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
-  // Distant workshop silhouettes.
+  // Dusk glow band low over the yard so the sky is never dead navy.
+  const dusk = ctx.createLinearGradient(0, 380, 0, 620);
+  dusk.addColorStop(0, 'rgba(198,93,59,0)');
+  dusk.addColorStop(1, 'rgba(198,93,59,0.20)');
+  ctx.fillStyle = dusk;
+  ctx.fillRect(0, 380, w, 240);
+  // Distant workshop silhouettes with lit windows and chimneys.
   ctx.fillStyle = '#161D2E';
   ctx.fillRect(40, 300, 150, 320);
+  ctx.fillRect(300, 360, 120, 260);
+  ctx.fillRect(820, 330, 110, 290);
   ctx.fillRect(1050, 260, 190, 360);
+  ctx.fillRect(470, 280, 26, 340); // chimney
+  ctx.fillRect(900, 300, 22, 320); // chimney
   ctx.fillStyle = '#E8A33D';
   for (let i = 0; i < 4; i++) ctx.fillRect(62 + i * 32, 330, 14, 18);
   for (let i = 0; i < 4; i++) ctx.fillRect(1075 + i * 40, 290, 16, 20);
+  for (let i = 0; i < 3; i++) ctx.fillRect(322 + i * 32, 390, 12, 16);
+  for (let i = 0; i < 3; i++) ctx.fillRect(838 + i * 30, 360, 12, 16);
+  for (let i = 0; i < 5; i++) ctx.fillRect(70 + i * 26, 470, 10, 14);
+  for (let i = 0; i < 5; i++) ctx.fillRect(1080 + i * 34, 440, 10, 14);
+  // Chimney smoke.
+  ctx.fillStyle = 'rgba(246,242,233,0.14)';
+  ctx.beginPath(); ctx.arc(483, 262, 10, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(494, 244, 14, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(911, 282, 9, 0, Math.PI * 2); ctx.fill();
 }
 function drawFloor(ctx, w) {
   // Warm steel-plate floor, lit from above; amber hazard stripe at edges.
@@ -49,6 +68,14 @@ function drawCrane(ctx, t) {
   ctx.beginPath(); ctx.moveTo(80, 120); ctx.lineTo(200, 40); ctx.moveTo(1200, 120); ctx.lineTo(1080, 40); ctx.stroke();
   ctx.fillStyle = '#141A29';
   ctx.fillRect(600, 120, 80, 34);
+  // Hanging chains with hooks, swaying gently.
+  ctx.strokeStyle = '#141A29';
+  ctx.lineWidth = 3;
+  for (const cx of [300, 980]) {
+    const sway = Math.sin(t * 0.02 + cx) * 8;
+    ctx.beginPath(); ctx.moveTo(cx, 120); ctx.lineTo(cx + sway, 210); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx + sway, 218, 8, 0, Math.PI * 1.5); ctx.stroke();
+  }
   // Lamp cone (additive).
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';

@@ -12,7 +12,7 @@ const UPGRADES = [
   { id: 'ballast', name: 'HEAVY BALLAST', icon: '■', desc: 'Crates +20% mass — harder to hold, worth more.', apply: () => { UPGRADE_STATE.crateMass *= 1.2; } },
   { id: 'axles', name: 'GREASED AXLES', icon: '◎', desc: 'Wheels roll freer: less ground drag.', apply: () => { UPGRADE_STATE.wheelGrip *= 0.5; } },
   { id: 'budget', name: 'CRANE BUDGET', icon: '$', desc: '+40 steel every stage from now on.', apply: () => { UPGRADE_STATE.steelBonus += 40; } },
-  { id: 'slowmo', name: 'SLOW-MO RIG', icon: '◔', desc: 'Collapses play at half speed. Study the snap.', apply: () => { UPGRADE_STATE.slowMo = 0.5; } },
+  { id: 'gyro', name: 'GYRO STABILISER', icon: '◔', desc: 'Quake shake −40%. Towers stand through the drill.', apply: () => { UPGRADE_STATE.quakeDamp *= 0.6; } },
   { id: 'iron', name: 'IRON RIVETS', icon: '●', desc: 'Rivet joints cost 0 rivets from now on.', apply: () => { UPGRADE_STATE.freeJoints = true; } },
 ];
 

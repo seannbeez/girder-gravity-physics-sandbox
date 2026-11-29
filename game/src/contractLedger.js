@@ -80,7 +80,9 @@ function scoreStage(contract, builder, run, holdSeconds) {
   const efficiency = left.steel + left.rivets * 2 + left.steam;
   const parts = Math.max(1, builder.built);
   const base = 400 + contract.id * 150;
-  const holdBonus = Math.round(holdSeconds * 60);
+  // Holding a heavier load pays more — this is what HEAVY BALLAST buys:
+  // crates are harder to hold, but the hold bonus scales with their mass.
+  const holdBonus = Math.round(holdSeconds * 60 * UPGRADE_STATE.crateMass);
   const effBonus = Math.round(efficiency * 3);
   const partsBonus = Math.max(0, 200 - parts * 4); // lean builds pay
   const total = base + holdBonus + effBonus + partsBonus;
